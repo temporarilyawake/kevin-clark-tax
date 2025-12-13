@@ -1,33 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <!-- Placeholder: <KEVIN_SITE_TITLE> -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kevin Clark Tax Services</title>
-</head>
-<body>
-  <header>
-    <h1>Kevin Clark Tax Services</h1>
-    <p>Personal and small business tax preparation.</p>
-    <nav>
-      <a href="index.html">Home</a> |
-      <a href="portal.html">Client Portal</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/favicon.png">
+    <title>Kevin Clark Tax | Tax Preparation & Accounting</title>
 
-  <main>
-    <h2>Site coming soon</h2>
-    <p>This is a temporary placeholder while we set up the full site.</p>
-  </main>
+    <!-- Core CSS from template -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/line-awesome.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/swiper.min.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
 
-  <footer>
-    <p>&copy; <span id="year"></span> Kevin Clark Tax Services</p>
-  </footer>
+    <!-- loader -->
+    <div class="loader">
+      <div class="loading">
+        <div class="spinner-border aloader" role="status">
+          <span class="sr-only"></span>
+        </div>
+      </div>
+    </div>
+    <!-- end loader -->
 
-  <script>
-    // Simple year update, no dependencies.
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
+    <!-- navbar -->
+    <div id="navbar" class="navbar navbar-expand-lg justify-content-center align-items-center">
+      <div class="container">
+        <!-- Logo: replace img/logo.png with your real logo file when ready -->
+        <a href="#home" class="navbar-brand">
+          <img src="img/logo.png" alt="Kevin Clark Tax">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+          <i class="la la-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav nav">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="portal.html">Portal</a></li>
+          </ul>
+        </div>
+
+        <ul class="button-navbar">
+          <!-- Simple CTA scrolls to contact section -->
+          <li>
+            <a href="portal.html" class="button button2">Upload Portal</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- end navbar -->
+
+    <!-- intro / hero -->
+    <div id="home" class="intro">
+      <div class="container">
+        <div class="content">
+          <div class="row align-items-center">
+            <div class="col-md">
+              <!-- BEGIN PLACEHOLDER FIELDS (HERO) -->
+              <h1>Straightforward Tax Preparation for Individuals & Small Businesses</h1>
+              <p>Work directly with Kevin Clark to prepare your return, discuss options before you file, and get clear answers to your tax questions.</p>
+              <a href="mailto:kevin@kevinclarktax.com" class="button button2">
+                Start your return
+              </a>
+              <!-- END PLACEHOLDER FIELDS (HERO) -->
+            </div>
+            <div class="col-md">
+              <div class="content-image">
+                <!-- keep/replace image as needed -->
+                <img src="img/intro.png" alt="Tax preparation illustration">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end intro -->
+    <!-- about -->
+    <div id="about" class="about">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-md-7">
+            <img src="img/about.png" alt="About Kevin Clark Tax">
+          </div>
+          <div class="col-md">
+            <div class="content">
+              <h2>About Kevin Clark Tax</h2>
+              <p>
+                Kevin Clark Tax provides straightforward, no-nonsense tax preparation for individuals and
+                small businesses. The focus is on clear explanations, accurate returns, and practical
+                guidance so you understand your options before you file.
+              </p>
+              <div class="row">
+                <div class="col">
+                  <ul>
+                    <li><i class="la la-check"></i> Individual & family</li>
+                    <li><i class="la la-check"></i> Small business & sole proprietors</li>
+                  </ul>
+                </div>
+                <div class="col">
+                  <ul>
+                    <li><i class="la la-check"></i> Clear, practical explanations</li>
+                    <li><i class="la la-check"></i> Remote & in-person options</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end about -->
+
+    <!-- achievement (optional) 
+         NOTE: commented out to avoid making claims with specific numbers before you’re ready.
+         You can restore this block later if you have real metrics to share.
+    -->
+    <!--
+    <div class="achievement">
+      <div class="container">
+        <div class="content">
+          <div class="row">
+            <div class="col-md col-sm-6">
+              <i class="la la-users"></i>
+              <h2 class="number-counter">650</h2>
+              <p>Clients Served</p>
+            </div>
+            <div class="col-md col-sm-6">
+              <i class="la la-location-arrow"></i>
+              <h2 class="number-counter">980</h2>
+              <p>Returns Filed</p>
+            </div>
+            <div class="col-md col-sm-6">
+              <i class="la la-expand"></i>
+              <h2 class="number-counter">12</h2>
+              <p>Years of Experience</p>
+            </div>
+            <div class="col-md col-sm-6">
+              <i class="la la-recycle"></i>
+              <h2 class="number-counter">240</h2>
+              <p>Returning Clients</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- services -->
+    <div id="services" class="services">
+      <div class="container">
+        <h2>Tax Services for Individuals & Small Businesses</h2>
+        <div class="row gx-5">
+          <div class="col-md col-sm">
+            <div class="content-left">
+              <div class="content">
+                <img src="img/services3.png" alt="Individual tax preparation">
+                <h5>Individual Tax Preparation</h5>
+                <p>
+                  Federal and state returns for W-2 income, families, retirees, and more — filed with a
+                  focus on accuracy and clear explanations.
+                </p>
+              </div>
+              <div class="content">
+                <img src="img/services2.png" alt="Self-employed & side income">
+                <h5>Self-Employed & Side Income</h5>
+                <p>
+                  Guidance and preparation for 1099s, Schedule C, and side gigs so you know what you owe
+                  and what you can deduct.
+                </p>
+              </div>
+              <div class="content">
+                <img src="img/services1.png" alt="Year-round support">
+                <h5>Year-Round Tax Support</h5>
+                <p>
+                  Help with estimated payments, tax planning questions, and “What happens if…?” scenarios
+                  outside of filing season.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md col-sm">
+            <div class="content-right">
+              <div class="content">
+                <img src="img/services4.png" alt="Small business & LLCs">
+                <h5>Small Business & LLCs</h5>
+                <p>
+                  Support for small businesses and LLCs, including coordination with your bookkeeping so
+                  the tax side stays organized.
+                </p>
+              </div>
+              <div class="content">
+                <img src="img/services5.png" alt="Tax planning">
+                <h5>Tax Planning & Estimates</h5>
+                <p>
+                  Practical planning to avoid surprises — from withholdings and estimated payments to
+                  major life or business changes.
+                </p>
+              </div>
+              <div class="content">
+                <img src="img/services6.png" alt="Notices & letters">
+                <h5>Notices & IRS Letters</h5>
+                <p>
+                  Help reading and responding to tax notices so you’re not dealing with confusing letters
+                  on your own.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end services -->
+
+    <!-- contact -->
+    <div id="contact" class="contact">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 col-contact">
+            <h2>Contact Kevin Clark Tax</h2>
+          </div>
+          <div class="col-md-4">
+            <h5>Location</h5>
+            <!-- BEGIN PLACEHOLDER FIELDS (CONTACT) -->
+            <span>Serving clients in Arizona and remotely across the U.S.</span>
+          </div>
+          <div class="col-md">
+            <h5>Phone</h5>
+            <span>Phone number available upon request
+            </span>
+          </div>
+          <div class="col-md">
+            <h5>Email</h5>
+            <span>
+              <a href="mailto:kevin@kevinclarktax.com">kevin@kevinclarktax.com</a>
+            </span>
+            <!-- END PLACEHOLDER FIELDS (CONTACT) -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end contact -->
+
+    <!-- footer -->
+    <footer>
+      <div class="container">
+        <div class="row reverse">
+          <div class="col-md col-sm col-12">
+            © Kevin Clark Tax LLC. All rights reserved.
+          </div>
+          <div class="col-md col-sm col-12">
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- end footer -->
+
+    <!-- scripts (unchanged from template) -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.filterizr.min.js"></script>
+    <script src="js/magnific-popup.min.js"></script>
+    <script src="js/swiper.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
