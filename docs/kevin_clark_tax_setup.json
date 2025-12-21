@@ -1,0 +1,190 @@
+{
+  "project_name": "Kevin Clark Tax Business Setup",
+  "version": "1.0.5",
+  "owner": "Aaron Clark",
+  "purpose": "Stand up a lightweight, low-cost, Microsoft-centered tax preparation workflow for a 50-client maximum practice, including domain, website, document intake flow, and file organization with Power Automate.",
+  "constraints": {
+    "budget": "Minimize recurring costs; avoid $50+ monthly SaaS unless absolutely necessary.",
+    "ecosystem_preferences": {
+      "primary": "Microsoft 365 Business Basic",
+      "secondary": "Static website hosting on Netlify",
+      "avoid": [
+        "Google Workspace (for dad)",
+        "Heavy portal software (TaxDome, Canopy, ShareFile) unless needed later"
+      ]
+    },
+    "security_requirements": [
+      "Encrypted storage of client documents",
+      "IRS-acceptable digital signatures",
+      "Document uploads must not expose existing folder contents",
+      "Domain-based professional email"
+    ],
+    "scalability_limit": 50,
+    "maintenance_preference": "Minimal ongoing work for Aaron; dad must be able to operate day-to-day independently."
+  },
+  "success_criteria": {
+    "email": "kevin@kevinclarktax.com functioning reliably with SPF/DKIM/DMARC passing",
+    "website": "Simple static website deployed on Netlify with / and /portal pages",
+    "upload_flow": "Clients can upload documents via Request Files link through /portal",
+    "organization": "Automated folder creation triggered on each upload session",
+    "signatures": "Adobe Acrobat Pro fully working for IRS-compliant signatures",
+    "tax_preparation": "Drake Desktop operating locally with consistent backups"
+  },
+  "phases": {
+    "phase_0": {
+      "name": "Preconditions",
+      "goal": "Ensure the foundation and accesses are in place before building anything.",
+      "tasks": [
+        "Confirm ownership of kevinclarktax.com on Namecheap",
+        "Verify dad's willingness to use Microsoft 365 Business (not Personal/Family)",
+        "Decide initial email structure (e.g., kevin@kevinclarktax.com or info@)",
+        "Verify dad's machine environment (Windows, storage, backups, Adobe installed)"
+      ],
+      "outputs": [
+        "Domain ready",
+        "Microsoft Business account chosen",
+        "Hardware/software ready"
+      ],
+      "results": [
+        "kevinclarktax.com is registered and accessible via Namecheap. The proper txt records have been added to connect it to Microsoft 365 for email purposes. May need to adjust DMARC and DKIM later.",
+        "Dad will be working off a Windows 11 desktop machine in his office. His storage is sufficient. Backups are still to be determined but likely will be basic OneDrive sync.",
+        "He is using Drake Desktop and taking classes on how to use it properly. This is a new software for him and he is still learning the ins and outs."
+      ]
+    },
+    "phase_1": {
+      "name": "Microsoft 365 Business Setup",
+      "goal": "Create a clean business identity separate from Personal/FAMILY.",
+      "tasks": [
+        "Create Microsoft 365 Business Basic subscription",
+        "Set up the primary user account (kevin@kevinclarktax.com)",
+        "Connect domain via Namecheap DNS records (TXT, MX, CNAME)",
+        "Enable SPF, DKIM, DMARC",
+        "Validate email deliverability (Gmail test)"
+      ],
+      "outputs": [
+        "Business email functioning",
+        "OneDrive for Business active",
+        "SharePoint site auto-created",
+        "Power Automate available"
+      ],
+      "results": [
+        "Dad has signed up for Microsoft 365 Business Basic and paid for a year. He used a sort of filler email to create the account (kevinlonclark@outlook.com; you couldn't start the 365 account without an *outside* email account to initiate) but we set up his work email as kevin@kevinclarktax.com. This will be the primary method of communicating with clients.",
+        "Primary account kevin@kevinclarktax.com created and functioning.",
+        "Domain successfully connected to Microsoft 365 using Namecheap DNS.",
+        "MX, SPF, DKIM, and Autodiscover records added and verified.",
+        "SPF record finalized: v=spf1 include:spf.protection.outlook.com -all.",
+        "DKIM enabled using selector1 and selector2; outbound mail now cryptographically signed.",
+        "DMARC TXT record created with p=quarantine and pct=50 for partial enforcement.",
+        "Gmail deliverability test shows SPF=pass, DKIM=pass, DMARC=pass.",
+        "SharePoint and OneDrive provisioned automatically with the new tenant.",
+        "Environment is now prepared for website hosting and Phase 2 infrastructure."
+      ]
+    },
+    "phase_2": {
+      "name": "Website Infrastructure",
+      "goal": "Set up a stable, low-maintenance static site to host the public-facing info and portal entry point.",
+      "tasks": [
+        "Create GitHub repo for the site",
+        "Deploy empty or placeholder site to Netlify",
+        "Configure Netlify site domain mapping for kevinclarktax.com",
+        "Set up SSL (Netlify auto-generates)",
+        "Plan site structure: index.html, portal.html"
+      ],
+      "outputs": [
+        "Live website at kevinclarktax.com",
+        "Functional domain + https",
+        "Clean deploy pipeline via GitHub",
+        "Template-based index.html + separate portal.html page"
+      ],
+      "results": [
+        "Connected GitHub repo (temporarilyawake/kevin-clark-tax) to Netlify.",
+        "Established a working static deployment pipeline with index.html and portal.html.",
+        "Renamed Netlify project to kevin-clark-tax for long-term clarity.",
+        "Configured Netlify for static hosting (no build command, publish directory set to '.').",
+        "Added custom domain kevinclarktax.com to Netlify.",
+        "Updated Namecheap DNS using Netlify's fallback A record and CNAME configuration.",
+        "Verified DNS propagation and successful domain ownership validation.",
+        "Enabled HTTPS with a valid Let's Encrypt certificate covering both apex and www domains.",
+        "Set www.kevinclarktax.com as the primary domain with the apex redirecting correctly.",
+        "Confirmed live placeholder website is accessible and deploying cleanly.",
+        "Selected an Envato static HTML template (single-page layout) as the base for the public site.",
+        "Copied the template asset folders into the repo (css/, fonts/, img/, js/) and confirmed they load locally.",
+        "Replaced index.html with the template markup and filled key placeholders for Kevin Clark Tax LLC (public-facing: 'Kevin Clark Tax').",
+        "Created/updated portal.html as a separate page and linked the primary CTA ('Upload Portal') from index.html to portal.html.",
+        "Simplified portal.html navigation to a single 'Home' link for older-client friendliness (avoids hash/anchor complexity).",
+        "Disabled js/main.js and Filterizr on portal/index during diagnosis due to anchor-link interference and Filterizr-related console errors; navigation links now behave correctly.",
+        "Resolved portal navbar alignment issue by removing an extra closing </div> that pushed the CTA too far right.",
+        "Implemented Microsoft OneDrive 'Request files' secure upload flow: created intake folder, generated upload-only link, and wired portal.html CTA to the link (replacing any email upload path)."
+      ],
+      "remaining_tasks": [
+        "Verify that all template assets resolve correctly after deployment.",
+        "Confirm final production URLs function correctly with the new template.",
+        "Prepare the sitemap and basic navigation structure for Phase 3 readiness.",
+        "Determine need for content on the main index page or keep it minimal.",
+        "Downsize the template further: remove busy sections (social links, review links, etc.) to keep the site simple and low-maintenance.",
+        "Decide whether to re-enable the loader/preloader in a way that does not interfere with navigation; otherwise leave it removed.",
+        "Revisit Filterizr: either restore it correctly (with required HTML sections + dependencies) or remove it entirely from the project to avoid dead JS.",
+        "Set up Google Voice number for Kevin (pending his return from travel) and replace temporary phone text once available.",
+        "Verify in production (kevinclarktax.com/portal.html) that the Secure Upload button opens the OneDrive Request files page and that uploaded files land in the intended OneDrive folder."
+      ]
+    },
+    "phase_3": {
+      "name": "Portal & Upload Flow",
+      "goal": "Implement document intake via OneDrive Request Files and integrate it into the website.",
+      "tasks": [
+        "Create OneDrive folder: `/Uploads/Incoming`",
+        "Generate Request Files link for `/Uploads/Incoming`",
+        "Embed link into /portal page (button redirect)",
+        "Write clear upload instructions for clients"
+      ],
+      "outputs": [
+        "Client upload flow working end-to-end",
+        "All uploads landing in one secure OneDrive folder"
+      ],
+      "results": [
+        "Created OneDrive intake folder for web-portal uploads (via OneDrive web UI).",
+        "Generated OneDrive 'Request files' upload-only link for the intake folder.",
+        "Updated portal page CTA to open the Request files link in a new tab (target=_blank, rel=noopener)."
+      ]
+    },
+    "phase_4": {
+      "name": "Power Automate Sorting System",
+      "goal": "Create a simple but reliable auto-sorting system based on uploader name + date.",
+      "tasks": [
+        "Create flow: trigger 'When file created in folder'",
+        "Extract uploader name from metadata or filename prefix",
+        "Normalize naming (lowercase, replace spaces with underscores)",
+        "Generate folder name {normalized}_{yyyy-MM-dd}",
+        "Create folder in `/Clients/{year}/` if not exists",
+        "Move uploaded file into the new folder",
+        "Test multiple uploads from same user",
+        "Document flow so dad can understand the basics"
+      ],
+      "outputs": [
+        "Functional auto-sorting system",
+        "Clean folder structure under Clients/2025",
+        "Process resilient to common client behavior"
+      ]
+    },
+    "phase_5": {
+      "name": "Tax Preparation Workflow Integration",
+      "goal": "Connect intake with actual preparation tools.",
+      "tasks": [
+        "Install or update Drake Desktop locally",
+        "Set up dad's backup routine (OneDrive or external SSD)",
+        "Test receiving client docs \u2192 preparing return \u2192 exporting PDFs",
+        "Enable Adobe Acrobat Pro for signature collection (Form 8879)",
+        "Create a simple checklist for dad for each tax return"
+      ],
+      "outputs": [
+        "Dad able to process full client workflow solo",
+        "Documents backed up safely",
+        "Signature workflow compliant with IRS rules"
+      ]
+    }
+  },
+  "status": {
+    "current_phase": "phase_2",
+    "last_updated": "2025-12-21"
+  }
+}
