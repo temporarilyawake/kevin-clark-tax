@@ -25,11 +25,6 @@
 
   });
 
-  // product filterizr
-  $('.filtr-container').imagesLoaded( function() {
-      var filterizr = $('.filtr-container').filterizr();
-  });
-
   // product filter
   $('.product-filter-menu li').on('click', function() {
       $('.product-filter-menu li').removeClass('active');
